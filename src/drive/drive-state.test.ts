@@ -28,12 +28,21 @@ describe('parseDriveState', () => {
 });
 
 describe('hasRemoteRevisionChanged', () => {
-  it('compares Drive versions before modified time', () => {
+  it('ignores the version Drive bumps by itself after creating a file', () => {
+    // Seconds after an upload created the file, Drive answered with version 2
+    // instead of 1, with the same content and modified time.
+    const created = { version: '1', modifiedTime: '2026-12-29T08:31:41.241Z' };
     expect(
-      hasRemoteRevisionChanged(
-        { version: '1', modifiedTime: 'a' },
-        { version: '2', modifiedTime: 'a' },
-      ),
+      hasRemoteRevisionChanged(created, {
+        version: '2',
+        modifiedTime: created.modifiedTime,
+      }),
+    ).toBe(false);
+    expect(
+      hasRemoteRevisionChanged(created, {
+        version: '3',
+        modifiedTime: '2026-12-29T08:32:10.091Z',
+      }),
     ).toBe(true);
   });
 });

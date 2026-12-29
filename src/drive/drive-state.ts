@@ -120,10 +120,8 @@ export function hasRemoteRevisionChanged(
   local: Pick<OpenedDriveFileSnapshot, 'modifiedTime' | 'version'>,
   remote: Pick<DriveFileMetadata, 'modifiedTime' | 'version'>,
 ): boolean {
-  if (local.version && remote.version) {
-    return local.version !== remote.version;
-  }
-
+  // Drive raises the file version by itself seconds after creating a file,
+  // with the same content. So the version is never compared.
   if (local.modifiedTime && remote.modifiedTime) {
     return Date.parse(remote.modifiedTime) > Date.parse(local.modifiedTime);
   }
