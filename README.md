@@ -75,9 +75,10 @@ integration), see [`SELF-HOSTING.md`](SELF-HOSTING.md).
 
 ## Contributing
 
-See [`AGENTS.md`](AGENTS.md) for the protocol details (postMessage
-shape, hideUI, srcdoc/`<base>` trick, the `REQUEST_SAVE` patch for
-v4.0.0). PRs welcome.
+See [`AGENTS.md`](AGENTS.md) for the conventions and
+[`docs/editor-integration.md`](docs/editor-integration.md) for the protocol
+details (postMessage shape, hideUI, srcdoc/`<base>` trick, the
+`REQUEST_SAVE` patch). PRs welcome.
 
 ## Issues and Support
 
